@@ -1,5 +1,10 @@
-# tinyasr on device — code explainer
+# tinyasr-web-explainer
+Simplified and modularized version of the original tinyasr web version with the purpose of being an explainer.
+This version 
+- is based on the original tinyasr web version: https://github.com/dkaraush/tinyasr
+- is restricted to the language detection of english and german on purpose.
 
+#
 **tinyasr on device** is a static, browser-only speech recognizer. You press **Record**, the
 page captures the microphone, runs the [tinyasr](https://github.com/dkaraush/tinyasr)
 speech-recognition engine as WebAssembly in a Web Worker, and writes the transcript into
