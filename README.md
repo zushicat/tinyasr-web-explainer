@@ -4,6 +4,10 @@ This version
 - is based on the original tinyasr web version: https://github.com/dkaraush/tinyasr
 - is restricted to the language detection of english and german on purpose.
 
+You can browser the interactive code architecture analysis made with Archify as well: [tinyasr-code-structure.html](https://zushicat.github.io/tinyasr-web-explainer/docs/archify/tinyasr-code-structure.html)
+
+![tinyasr-code-structure.html](/docs/archify/analysis-page.png)
+
 #
 **tinyasr on device** is a static, browser-only speech recognizer. You press **Record**, the
 page captures the microphone, runs the [tinyasr](https://github.com/dkaraush/tinyasr)

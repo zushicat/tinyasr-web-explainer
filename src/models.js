@@ -7,8 +7,7 @@ import { postWorker } from "./worker-client.js";
 // downloaded when autodetect first switches to it. They're stored gzip-compressed (name.gz, unpacked here); a
 // plain file of the name is used when there's no .gz. mb: the download (gzip) size
 // **********
-// export const BASE = "/models/";
-export const BASE = new URL("../models/", import.meta.url).href;
+export const BASE = new URL("../models/", import.meta.url).href;  // instead of simply: export const BASE = "/models/";
 
 // **********
 // The only two recognizer bundles auto-detect can choose; their keys are the allowlist used below.
