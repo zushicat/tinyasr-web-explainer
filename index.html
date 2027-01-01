@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>tinyasr on device</title>
+
+  <script type="module" src="./src/app.js"></script>
+
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --text: #1c1c1a;
+      --muted: #6b6b66;
+      --faint: #a3a39d;
+      --line: #e4e3df;
+      --accent: #2f6fde;
+      --live: #c23b2b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151514;
+        --surface: #1e1e1c;
+        --text: #ececea;
+        --muted: #a3a39d;
+        --faint: #6b6b66;
+        --line: #2e2e2b;
+        --accent: #6b9cf0;
+        --live: #e06a5b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 2px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 18px 0 12px;
+    }
+
+    button {
+      max-width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 12px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.on {
+      background: var(--live);
+      border-color: var(--live);
+      color: #fff;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: default;
+    }
+
+    .langnote {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    #status {
+      color: var(--muted);
+      font-size: 13px;
+      min-height: 20px;
+      margin: 8px 0;
+    }
+
+    #lid {
+      color: var(--muted);
+      font-size: 12px;
+      margin: -4px 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #dl {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    #out {
+      unicode-bidi: plaintext;
+      text-align: start;
+      /* Persian lines right-to-left, each line by its own text */
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+      min-height: 200px;
+      max-height: 60vh;
+      overflow-y: auto;
+      font-size: 17px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .tail {
+      color: var(--muted);
+    }
+
+    .empty {
+      color: var(--faint);
+      font-size: 15px;
+    }
+
+    progress {
+      width: 160px;
+      height: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Simplified explainer version of the tinyasr web version (running on device)</h1>
+    <div class="sub">Speech recognition running in this page (WebAssembly): no audio leaves the device.
+      <div>This is the demo page of a simplified and modularized version of the original tinyasr web version with the
+        purpose of being an explainer.</div>
+      <ul>
+        <li><i>This</i> version on github with code and explanations: <a href="https://github.com/zushicat/xxxx"
+            target="_blank">https://github.com/zushicat/xxxx</a></li>
+        <li>Original tinyasr repo on github: <a href="https://github.com/dkaraush/tinyasr"
+            target="_blank">https://github.com/dkaraush/tinyasr</a></li>
+      </ul>
+
+    </div>
+    <div class="bar">
+      <button id="mic" class="primary" disabled>● Record</button>
+      <button id="clear" disabled>Clear</button>
+      <span class="langnote" id="langnote">Auto-detected languages: English and German.</span>
+    </div>
+    <div id="dl" hidden></div>
+    <div id="status">Loading…</div>
+    <div id="lid" hidden></div>
+    <div id="out"><span class="empty">Transcript appears here. Press Record to start.</span></div>
+  </main>
+</body>
+
+</html>
