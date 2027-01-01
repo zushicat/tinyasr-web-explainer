@@ -1,8 +1,11 @@
 # tinyasr-web-explainer
 Simplified and modularized version of the original tinyasr web version with the purpose of being an explainer.
-This version 
+
+This version:
 - is based on the original tinyasr web version: https://github.com/dkaraush/tinyasr
 - is restricted to the language detection of english and german on purpose.
+
+Test the published demo web app using this code: [https://zushicat.github.io/tinyasr-web-explainer/](https://zushicat.github.io/tinyasr-web-explainer/)
 
 You can browser the interactive code architecture analysis made with Archify as well: [tinyasr-code-structure.html](https://zushicat.github.io/tinyasr-web-explainer/docs/archify/tinyasr-code-structure.html)
 
